@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#e8433a" />
+<title>Mi Español</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Mi Español" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ホーム画面 -->
+  <section id="screen-home" class="screen">
+    <header class="topbar">
+      <div class="brand">🇪🇸 Mi Español</div>
+      <div class="streak" id="streak-badge">🔥 0日</div>
+    </header>
+    <div class="content">
+      <div class="summary-card">
+        <div class="summary-num" id="due-count">0</div>
+        <div class="summary-label">今日復習するカード</div>
+      </div>
+      <h2 class="section-title">デッキ</h2>
+      <div id="deck-list" class="deck-list"></div>
+    </div>
+  </section>
+
+  <!-- 学習画面 -->
+  <section id="screen-study" class="screen hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="study-back">←</button>
+      <div class="brand" id="study-deck-name">学習</div>
+      <div class="study-progress" id="study-progress">0/0</div>
+    </header>
+    <div class="content study-content" id="study-content">
+      <div class="empty-state" id="study-empty" hidden>
+        <div class="empty-emoji">🎉</div>
+        <p>今日の復習はすべて完了しました!</p>
+      </div>
+
+      <div class="flashcard-wrap" id="flashcard-wrap">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-word" id="card-front-text"></div>
+            <button class="speak-btn" id="speak-btn" title="発音を聞く">🔊</button>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="flashcard-word" id="card-back-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mic-row" id="mic-row">
+        <button class="mic-btn" id="mic-btn">🎤 発音チェック</button>
+        <div class="mic-result" id="mic-result"></div>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">カードをタップして答えを見る</p>
+
+      <div class="grade-row hidden" id="grade-row">
+        <button class="grade-btn grade-again" data-grade="again">😵 もう一度</button>
+        <button class="grade-btn grade-good" data-grade="good">🙂 分かった</button>
+        <button class="grade-btn grade-easy" data-grade="easy">😎 簡単</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- カード管理画面 -->
+  <section id="screen-manage" class="screen hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="manage-back">←</button>
+      <div class="brand" id="manage-deck-name">カード編集</div>
+      <button class="icon-btn" id="manage-add">＋</button>
+    </header>
+    <div class="content">
+      <div id="manage-list" class="manage-list"></div>
+    </div>
+  </section>
+
+  <!-- 設定画面 -->
+  <section id="screen-settings" class="screen hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="settings-back">←</button>
+      <div class="brand">設定</div>
+      <div style="width:32px"></div>
+    </header>
+    <div class="content">
+      <button class="settings-btn" id="new-deck-btn">＋ 新しいデッキを作る</button>
+      <button class="settings-btn" id="export-btn">⬇ データをエクスポート</button>
+      <label class="settings-btn" for="import-file">⬆ データをインポート</label>
+      <input type="file" id="import-file" accept="application/json" hidden />
+      <button class="settings-btn danger" id="reset-btn">⟲ 学習進捗をリセット</button>
+      <p class="settings-note">データはこの端末のブラウザ内(localStorage)にのみ保存されます。</p>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-nav="home"><span>🏠</span><small>ホーム</small></button>
+    <button class="nav-btn" data-nav="settings"><span>⚙️</span><small>設定</small></button>
+  </nav>
+</div>
+
+<!-- カード追加/編集モーダル -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <h3 id="modal-title">カードを追加</h3>
+    <label>スペイン語</label>
+    <input type="text" id="modal-es" placeholder="例: Hola" />
+    <label>意味(日本語)</label>
+    <input type="text" id="modal-ja" placeholder="例: こんにちは" />
+    <div class="modal-actions">
+      <button id="modal-delete" class="modal-btn danger hidden">削除</button>
+      <button id="modal-cancel" class="modal-btn">キャンセル</button>
+      <button id="modal-save" class="modal-btn primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="deck-modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <h3>新しいデッキ</h3>
+    <label>デッキ名</label>
+    <input type="text" id="deck-modal-name" placeholder="例: 旅行フレーズ" />
+    <div class="modal-actions">
+      <button id="deck-modal-cancel" class="modal-btn">キャンセル</button>
+      <button id="deck-modal-save" class="modal-btn primary">作成</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
