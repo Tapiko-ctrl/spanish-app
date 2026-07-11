@@ -1,0 +1,19 @@
+{
+  "name": "Mi Español - スペイン語学習",
+  "short_name": "Mi Español",
+  "description": "個人用スペイン語学習アプリ(フラッシュカード・リスニング・発音練習)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ee",
+  "theme_color": "#e8433a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
